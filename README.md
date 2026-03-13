@@ -1,4 +1,4 @@
-# Smart Hostel Management System 🏨
+# Smart Hostel Management System 
 
 A full‑stack **Smart Hostel Management System** built using **React (Vite)** and **Firebase**, designed to manage hostel operations such as rooms, tenants, payments, notices, complaints, and admins in one centralized platform. This project is suitable for **academic, portfolio, or real-world use**.
 
