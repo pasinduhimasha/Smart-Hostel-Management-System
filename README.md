@@ -7,9 +7,7 @@ This project is suitable for **academic, portfolio, or real-world use**.
 
 ## Live Demo
 
-[![View Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Now-brightgreen)](https://smart-hostel-management-system-lvjn-59gja4zf6.vercel.app/)
-
-> Click the badge above to visit the live website.
+[View Smart Hostel Management System Live Website](https://smart-hostel-management-system-lvjn-59gja4zf6.vercel.app/)
 
 ---
 
