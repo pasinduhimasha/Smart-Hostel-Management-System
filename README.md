@@ -4,6 +4,12 @@ A full‑stack **Smart Hostel Management System** built using **React (Vite)** a
 
 ---
 
+## Live Demo
+
+[View Smart Hostel Management System Live](https://smart-hostel-management-system-lvjn-59gja4zf6.vercel.app/)
+
+---
+
 ## Table of Contents
 - [Features](#features)
 - [Demo Credentials](#demo-credentials)
