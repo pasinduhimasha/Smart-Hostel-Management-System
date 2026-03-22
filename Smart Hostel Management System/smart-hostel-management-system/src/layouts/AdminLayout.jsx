@@ -10,7 +10,10 @@ export default function AdminLayout() {
 
       {/* Main content */}
       <main className="flex-1 p-6 bg-gray-100 md:ml-64">
-        <Outlet />
+        {/* On mobile, we add padding-top so content isn't hidden under fixed sidebar */}
+        <div className="pt-16 md:pt-0">
+          <Outlet />
+        </div>
       </main>
     </div>
   );
