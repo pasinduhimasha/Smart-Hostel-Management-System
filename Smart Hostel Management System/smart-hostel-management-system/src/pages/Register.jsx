@@ -1,3 +1,4 @@
+// src/pages/Register.jsx
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { auth, db } from "../firebase";
@@ -19,64 +20,61 @@ const Register = () => {
   const [modalMessage, setModalMessage] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
 
+  // Helper to show modal reliably
+  const showModalWithMessage = (message, success) => {
+    setModalMessage(message);
+    setIsSuccess(success);
+    setShowModal(true);
+  };
+
   const handleRegister = async (e) => {
     e.preventDefault();
 
-    // 🔹 Reset modal state FIRST
+    // Reset modal state
     setShowModal(false);
     setIsSuccess(false);
     setModalMessage("");
 
-    // 🔹 Simple validation BEFORE Firebase
+    // Simple validation
     if (!fullName || !email || !password) {
-      setModalMessage("All fields are required.");
-      setShowModal(true);
+      showModalWithMessage("All fields are required.", false);
       return;
     }
 
     if (password.length < 6) {
-      setModalMessage("Password must be at least 6 characters.");
-      setShowModal(true);
+      showModalWithMessage("Password must be at least 6 characters.", false);
       return;
     }
 
     try {
-      // 🔹 Create user
-      const userCredential = await createUserWithEmailAndPassword(
-        auth,
-        email,
-        password
-      );
-
+      // 🔹 Create user in Firebase Auth
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;
 
-      // 🔹 Save user data
-      await setDoc(doc(db, "users", user.uid), {
-        fullName,
-        email,
-        role: "tenant", // important for future admin logic
-        createdAt: serverTimestamp(),
-      });
-
-      // ✅ Success
-      setIsSuccess(true);
-      setModalMessage("Registration successful! You can now log in.");
-      setShowModal(true);
-
-    } catch (error) {
-      setIsSuccess(false);
-
-      if (error.code === "auth/email-already-in-use") {
-        setModalMessage("This email is already registered.");
-      } else if (error.code === "auth/invalid-email") {
-        setModalMessage("Invalid email address.");
-      } else if (error.code === "auth/weak-password") {
-        setModalMessage("Password is too weak.");
-      } else {
-        setModalMessage("Something went wrong. Please try again.");
+      // 🔹 Attempt Firestore write, but don't block success
+      try {
+        await setDoc(doc(db, "users", user.uid), {
+          fullName,
+          email,
+          role: "tenant",
+          createdAt: serverTimestamp(),
+        });
+      } catch (firestoreError) {
+        console.warn("Firestore save failed:", firestoreError);
+        // optional: log or send to monitoring
       }
 
-      setShowModal(true);
+      // ✅ Show success modal
+      showModalWithMessage("Registration successful! You can now log in.", true);
+
+    } catch (authError) {
+      // Map Firebase Auth errors
+      let message = "Something went wrong. Please try again.";
+      if (authError.code === "auth/email-already-in-use") message = "This email is already registered.";
+      else if (authError.code === "auth/invalid-email") message = "Invalid email address.";
+      else if (authError.code === "auth/weak-password") message = "Password is too weak.";
+
+      showModalWithMessage(message, false);
     }
   };
 
