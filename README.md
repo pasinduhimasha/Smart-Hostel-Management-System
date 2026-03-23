@@ -7,7 +7,7 @@ This project is suitable for **academic, portfolio, or real-world use**.
 
 ## Live Demo
 
-[View Smart Hostel Management System Live Website](https://smart-hostel-management-system-lvjn-59gja4zf6.vercel.app/)
+[View Smart Hostel Management System Live Website](https://smart-hostel-management-system-lvjn.vercel.app/)
 
 ---
 
